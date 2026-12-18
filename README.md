@@ -39,9 +39,6 @@ The code writes to the microcontroller's registers directly. It does not use the
 | PB9 | LCD `SDA` | I²C1 data |
 | 5V / GND | `VCC` / `GND` on the matrix and LCD | Power |
 
-Optional: an LED with a resistor on **PB14** lights up when the startup self-check confirms the matrix
-and LCD were set up correctly.
-
 ---
 
 ## Software
@@ -75,7 +72,7 @@ and LCD were set up correctly.
 | File | What it does |
 |------|--------------|
 | `Src/main.c` | Sets everything up, reads the speed knob, and runs the main game loop |
-| `Src/modules/game_logic.c` | Button interrupt, stacking rules, lives, ADC, and the startup self-check |
+| `Src/modules/game_logic.c` | Button interrupt, stacking rules, lives, and ADC |
 | `Src/modules/led_matrix.c` | SPI setup and MAX7219 commands |
 | `Src/modules/lcd.c` | I²C setup and LCD text and number printing |
 | `Src/modules/delay.c` | SysTick timer that ticks every 1 ms, and `delay()` |

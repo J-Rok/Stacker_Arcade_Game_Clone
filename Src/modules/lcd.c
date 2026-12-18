@@ -42,37 +42,6 @@ void configure_lcd_pins() {
 
 }
 
-uint8_t check_lcd_config() {
-	if (!(RCC->CR & RCC_CR_HSION))
-		return 0;
-
-	if (!(RCC->CCIPR & RCC_CCIPR_I2C1SEL_HSI16))
-		return 0;
-
-	if (!(RCC->APB1ENR1 & RCC_APB1ENR1_I2C1EN) || !(RCC->AHB2ENR & RCC_AHB2ENR_GPIOBEN))
-		return 0;
-
-	if (!(GPIOB->MODER & GPIO_MODER_AF_8) || !(GPIOB->MODER & GPIO_MODER_AF_9))
-		return 0;
-
-	if (!(GPIOB->OTYPER & GPIO_OTYPER_OD_8) || !(GPIOB->OTYPER & GPIO_OTYPER_OD_9))
-		return 0;
-
-	if (!(GPIOB->PUPDR & GPIO_PUPDR_UP_8) || !(GPIOB->PUPDR & GPIO_PUPDR_UP_9))
-		return 0;
-
-	if (!(GPIOB->AFRH & GPIO_AFRH_AF4_8) || !(GPIOB->AFRH & GPIO_AFRH_AF4_9))
-		return 0;
-
-	if (!(I2C1->TIMINGR & 0x30420F13UL))
-		return 0;
-
-	if (!(I2C1->CR1 & I2C_CR1_PE))
-		return 0;
-
-	return 1;
-}
-
 // Sends data over I2C
 static int transmit_lcd_data(uint8_t addr, const uint8_t *data, uint8_t len) {
 	I2C1->CR2 |= (addr << 1);					// Loads address of lcd into control register

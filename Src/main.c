@@ -34,10 +34,7 @@ int main(void)
 	configure_button();
 	configure_adc();
 	configure_fpu();
-	configure_start_up();
 	configure_EXTI();
-
-	check_configs();
 
 	init_lcd();
 	init_matrix();

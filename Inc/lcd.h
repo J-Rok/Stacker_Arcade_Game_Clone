@@ -16,7 +16,6 @@
 #define LCD_BL    0x08
 
 void configure_lcd_pins(void);
-uint8_t check_lcd_config(void);
 void lcd_cmd(uint8_t cmd);
 void lcd_char(char c);
 void init_lcd(void);

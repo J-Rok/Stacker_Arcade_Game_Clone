@@ -108,30 +108,6 @@ void configure_adc() {
 	ADC1->SQR1 |= ADC_SQR1_SQ1_CH6;
 }
 
-void configure_start_up() {
-	RCC->AHB2ENR |= RCC_AHB2ENR_GPIOBEN;
-
-	GPIOB->MODER &= ~(0b11UL << (14*2));
-	GPIOB->MODER |= GPIO_MODER_OUT_14;
-}
-
-void turn_on_startup() {
-	GPIOB->ODR |= GPIO_ODR_14;
-}
-
-void turn_off_startup() {
-	GPIOB->ODR &= ~GPIO_ODR_14;
-}
-
-void check_configs() {
-	if (check_matrix_config() & check_lcd_config()){
-		turn_on_startup();
-	}
-	else {
-		turn_off_startup();
-	}
-}
-
 // Function to read the value in ADC data register
 uint16_t read_ADC(void) {
 	ADC1->CR |= ADC_CR_ADSTART;		  // Starts ADC conversion
