@@ -9,7 +9,6 @@
 #include "delay.h"
 #include "lcd.h"
 #include "led_matrix.h"
-#include "debug.h"
 
 void configure_fpu() {
 	CAPCR |= FPUEN;
@@ -263,7 +262,6 @@ void EXTI0_IRQHandler() {
 	// Checks pending register to see if interrupt was initiated
 	if(EXTI->PR1 & EXTI_PR1_0) {
 		EXTI->PR1 = EXTI_PR1_0;
-		toggle_debug_1();
 
 		// Debounces button.
 		if((GPIOA->IDR & GPIO_IDR_0) && ((time_delay - debounce_t) < 150)) {

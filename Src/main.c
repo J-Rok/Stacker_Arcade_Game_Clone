@@ -9,7 +9,6 @@
 #include "lcd.h"
 #include "game_logic.h"
 #include "delay.h"
-#include "debug.h"
 
 GAME_VARS stacker_v;
 
@@ -35,7 +34,6 @@ int main(void)
 	configure_button();
 	configure_adc();
 	configure_fpu();
-	configure_debug_pins();
 	configure_start_up();
 	configure_EXTI();
 
@@ -91,7 +89,6 @@ int main(void)
 			lcd_print_int(stacker_v.level);
 		}
 
-		toggle_debug();
 		delay(stacker_v.time);
 	}
 

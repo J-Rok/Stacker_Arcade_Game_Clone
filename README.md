@@ -40,8 +40,7 @@ The code writes to the microcontroller's registers directly. It does not use the
 | 5V / GND | `VCC` / `GND` on the matrix and LCD | Power |
 
 Optional: an LED with a resistor on **PB14** lights up when the startup self-check confirms the matrix
-and LCD were set up correctly. PB1 and PB15 toggle during play and can be watched with a logic
-analyzer for debugging.
+and LCD were set up correctly.
 
 ---
 
@@ -80,7 +79,6 @@ analyzer for debugging.
 | `Src/modules/led_matrix.c` | SPI setup and MAX7219 commands |
 | `Src/modules/lcd.c` | I²C setup and LCD text and number printing |
 | `Src/modules/delay.c` | SysTick timer that ticks every 1 ms, and `delay()` |
-| `Src/modules/debug.c` | Debug output pins |
 | `Inc/` | Header files for the modules above, plus `stm32l476_addr.h` with the register addresses |
 
 ---

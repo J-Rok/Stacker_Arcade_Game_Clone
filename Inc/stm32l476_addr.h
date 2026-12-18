@@ -79,11 +79,9 @@ typedef struct {
 
 #define GPIO_MODER_IN_0				(uint32_t)(0b00U << 0)
 
-#define GPIO_MODER_OUT_1			(uint32_t)(0b01U << (1*2))
 #define GPIO_MODER_OUT_4			(uint32_t)(0b01U << (4*2))
 #define GPIO_MODER_OUT_6 			(uint32_t)(0b01U << (6*2))
 #define GPIO_MODER_OUT_14			(uint32_t)(0b01U << (14*2))
-#define GPIO_MODER_OUT_15			(uint32_t)(0b01U << (15*2))
 
 #define GPIO_MODER_AF_5 			(uint32_t)(0b10U << (5*2))
 #define GPIO_MODER_AF_7 			(uint32_t)(0b10U << (7*2))
@@ -103,7 +101,6 @@ typedef struct {
 #define GPIO_ODR_4					(uint32_t)(0b1U << 4)
 #define GPIO_ODR_6					(uint32_t)(0b1U << 6)
 #define GPIO_ODR_14					(uint32_t)(0b1U << 14)
-#define GPIO_ODR_15					(uint32_t)(0b1 << 15)
 
 #define GPIO_AFRL_AF5_5	 			(uint32_t)(0b0101UL << (5*4))
 #define GPIO_AFRL_AF5_7 	 		(uint32_t)(0b0101UL << (7*4))
